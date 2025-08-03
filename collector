@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>San Francisco's Last Top 40 Disc Jockey</title>
+    <!-- We will use a more direct styling approach that is less likely to be stripped by WordPress -->
+    <style>
+        /* Base styles for the page */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: url('http://googleusercontent.com/file_content/1');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 1rem;
+        }
+
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.7);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .content-box {
+            background-color: rgba(31, 41, 55, 0.7); /* Dark gray, semi-transparent */
+            border: 2px solid #e5b7b5; /* Maroon-ish color for outline */
+            padding: 3rem;
+            border-radius: 1rem;
+            max-width: 48rem; /* 768px */
+            margin: auto;
+            color: white;
+            text-align: center;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 2.25rem;
+            line-height: 1.25;
+            font-family: 'Courier New', monospace;
+            color: #ffeedd;
+            letter-spacing: 0.05em; /* tracking-wider */
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .author {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.05em; /* tracking-wider */
+            margin-bottom: 1.5rem;
+        }
+
+        .form-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.25rem;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: white;
+            color: #111; /* Dark text for visibility */
+            border-radius: 0.25rem;
+            outline: none;
+            transition: all 0.2s ease-in-out;
+            border: none;
+        }
+
+        .input-field:focus {
+            ring: 2px solid #3b82f6; /* focus:ring-blue-500 */
+        }
+        
+        .button {
+            width: 100%;
+            background-color: #e5b7b5;
+            color: black;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        .button:hover {
+            background-color: #fca5a5; /* hover:bg-red-300 */
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px -2px rgba(0, 0, 0, 0.2), 0 4px 6px -4px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto;
+            padding: 2rem;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 500px;
+            text-align: center;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+        .close-button {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close-button:hover, .close-button:focus {
+            color: black;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay">
+        <div class="content-box">
+            <h1>
+                Tell me where to send FREE updates about my new autobiographical memoir,
+            </h1>
+            <p class="subtitle">
+                San Francisco's Last Top 40 Disc Jockey
+            </p>
+            <p class="author">
+                by Don Sainte-Johnn, releasing this fall.
+            </p>
+            <p class="cta">
+                Subscribe now for exclusive updates, backstage memories, and content you won't find anywhere else:
+            </p>
+            
+            <form id="email-form" class="form-container">
+                <input type="text" name="name" placeholder="Your Name" required class="input-field" >
+                <input type="email" id="email-input" name="email" placeholder="Your Email" required class="input-field">
+                <button type="submit" class="button">
+                    Send Me Updates
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <p style="font-size: 1.25rem; font-weight: bold; margin-bottom: 1rem;">Thank You!</p>
+            <p>You have successfully subscribed for updates. We'll be in touch soon!</p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('email-form');
+        const emailInput = document.getElementById('email-input');
+        const modal = document.getElementById('success-modal');
+        const closeButton = document.querySelector('.close-button');
+
+        function showModal() {
+            modal.style.display = 'block';
+        }
+
+        function hideModal() {
+            modal.style.display = 'none';
+        }
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            const email = emailInput.value;
+            console.log('Email submitted:', email);
+            emailInput.value = '';
+            showModal();
+        });
+
+        closeButton.addEventListener('click', hideModal);
+
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                hideModal();
+            }
+        });
+    </script>
+</body>
+</html>
